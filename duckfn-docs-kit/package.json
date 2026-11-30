@@ -55,19 +55,19 @@
     "access": "public"
   },
   "dependencies": {
-    "@codemirror/commands": "^6.11.1",
+    "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.43.15",
+    "@codemirror/view": "^6.44.2",
     "@duckdb/duckdb-wasm": "1.33.1-dev65.0",
     "@fontsource/cascadia-code": "^5.3.0",
     "@panzoom/panzoom": "^4.6.2",
-    "@visactor/vrender-components": "~1.1.15",
+    "@visactor/vrender-components": "~1.1.17",
     "@visactor/vtable": "^1.26.9",
     "@visactor/vtable-search": "^1.26.9",
     "anser": "^2.3.5",
     "codemirror": "^6.0.2",
-    "colord": "^2.14.0",
+    "colord": "^2.14.1",
     "filenamify": "^7.0.3",
     "iconify-icon": "^3.0.5",
     "mermaid": "^12.3.0",
@@ -76,11 +76,11 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "typescript": "~7.0.2",
     "unified": "^11.0.5",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.63.0"
