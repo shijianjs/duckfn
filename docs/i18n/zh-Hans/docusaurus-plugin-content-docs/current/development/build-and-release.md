@@ -41,7 +41,7 @@ TARGET_INFO += --example $(EXTENSION_NAME) --features $(EXTENSION_FEATURES)
 下限**而不是发行版本号，所以一份产物覆盖 DuckDB 1.3.2 到 2.0.0。quack-rs 0.19 也支持把不稳定区用在 2.0
 上 —— 办法是把产物 stamp 成 `C_STRUCT` + `v1.5.6` 下限，而不是 `C_STRUCT_UNSTABLE` —— 但发出去的产物
 不需要这一档。两种 ABI 类型与 2.0 入口点的变化见
-[DuckDB 版本兼容性](../duckdb-versions/index.md)。
+[DuckDB 版本兼容性](../../duckdb-versions/)。
 
 `EXTENSION_NAME` 必须与 `test/extension/entry.rs` 里的 `duckfn_entrypoint!`、以及 sqllogictest 文件里的
 `require` 保持一致。`TARGET_INFO` 里带 `--example $(EXTENSION_NAME)` 和 `--features $(EXTENSION_FEATURES)`：

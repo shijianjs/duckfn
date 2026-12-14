@@ -126,5 +126,5 @@ The second attribute silences the lint about a crate root that is not named `lib
 - [Contributing](../development/contributing.md) — the duckfn repository itself, whose layout deliberately
   differs: there the example extension sits inside the published package, so its library carries the
   native, wasm and `rlib` crate types itself instead of adding a separate wasm root.
-- [DuckDB version compatibility](../duckdb-versions/index.md) — problems that come from the DuckDB
+- [DuckDB version compatibility](../../duckdb-versions/) — problems that come from the DuckDB
   side rather than from the layout.

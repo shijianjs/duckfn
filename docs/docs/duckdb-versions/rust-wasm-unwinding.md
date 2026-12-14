@@ -84,5 +84,5 @@ the old need for `RUSTFLAGS="-Cpanic=unwind" cargo +nightly build -Zbuild-std=st
 ## See also
 
 - [The wasm build toolchain](./wasm-toolchain.md) — the Rust / emsdk / ci-tools version coupling.
-- [DuckDB version compatibility](./index.md) — which DuckDB the binary targets.
+- [DuckDB version compatibility](../) — which DuckDB the binary targets.
 - [Issues in older DuckDB versions](./legacy-issues.md) — upstream bugs that only older engines have.

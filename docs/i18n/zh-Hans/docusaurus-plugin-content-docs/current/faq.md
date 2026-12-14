@@ -7,14 +7,14 @@ description: 为什么不需要编译 DuckDB、与 duckdb-rs 的区别，以及�
 # 常见问题
 
 这里回答**使用** duckfn 时最常冒出来的疑问 —— 它为什么这么设计、某个函数不按预期工作该怎么办。
-属于上游 bug、平台怪癖与规避办法的内容，请改看[DuckDB 版本兼容性](./duckdb-versions/index.md)。
+属于上游 bug、平台怪癖与规避办法的内容，请改看[DuckDB 版本兼容性](../duckdb-versions/)。
 
 ### 为什么不需要本地编译 DuckDB？
 
 因为什么都不链接。`libduckdb-sys` 以 `loadable-extension` feature 编译：只使用 DuckDB 的头文件，
 所有 API 函数都通过一张指针表解析，而这张表由宿主 DuckDB 在加载扩展时填好。代价是扩展与编译时所用的
 DuckDB 版本绑定，详见[架构](./development/architecture.md#4-分发)与
-[DuckDB 版本兼容性](./duckdb-versions/index.md)。
+[DuckDB 版本兼容性](../duckdb-versions/)。
 
 ### 为什么加载扩展必须加 `-unsigned`？
 
@@ -102,11 +102,11 @@ duckfn 按位置注册标量函数，因此 DuckDB 按书写顺序绑定值、�
 `v1.2.0`），任何不低于它的引擎都收；用到不稳定区的构建声明 `v1.5.6`，DuckDB 1.5.6 与 2.0.0 都收。
 报版本错误说明引擎低于这个声明（或者对 `C_STRUCT_UNSTABLE` 构建来说，不是它钉死的那一版）。请用兼容
 的版本加载，或针对你手上的版本重新构建。「兼容」具体指什么、同一条报错在稳定 ABI 下又是什么样子，见
-[DuckDB 版本兼容性](./duckdb-versions/index.md)。
+[DuckDB 版本兼容性](../duckdb-versions/)。
 
 ### 工具链层面的问题去哪看？
 
 与目录结构有关的 —— 几个 crate root、嵌套模块后的 `error[E0583]`、IDE 对独立 wasm root 标红 ——
 在[项目结构约定](./getting-started/project-structure.md)；官方 CI 的 WebAssembly 作业锁定 Rust 1.86、
 `panic!` 在浏览器里为什么不听话，以及只有旧版本引擎才有的上游 bug，都在
-[DuckDB 版本兼容性](./duckdb-versions/index.md)之下。
+[DuckDB 版本兼容性](../duckdb-versions/)之下。

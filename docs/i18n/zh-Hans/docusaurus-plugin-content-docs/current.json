@@ -30,5 +30,9 @@
   "sidebar.userGuide.category.DuckDB version compatibility": {
     "message": "DuckDB 版本兼容性",
     "description": "The label for category 'DuckDB version compatibility' in sidebar 'userGuide'"
+  },
+  "sidebar.userGuide.category.DuckDB version compatibility.link.generated-index.description": {
+    "message": "duckfn 扩展与 DuckDB 版本的关系 —— C API / ABI 兼容性规则、wasm 构建工具链、wasm 下的 panic 处理，以及只有旧版本引擎才有的上游 bug。",
+    "description": "The generated-index page description for category 'DuckDB version compatibility' in sidebar 'userGuide'"
   }
 }

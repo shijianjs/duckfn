@@ -8,7 +8,7 @@ description: Why no DuckDB build is needed, how this differs from duckdb-rs, and
 
 Quick answers to the questions that come up most while *using* duckfn — why it works the way it
 does, and what to do when a function does not behave. For upstream bugs and platform quirks with
-workarounds, see [DuckDB version compatibility](./duckdb-versions/index.md) instead.
+workarounds, see [DuckDB version compatibility](../duckdb-versions/) instead.
 
 ### Why doesn't duckfn need a local DuckDB build?
 
@@ -16,7 +16,7 @@ Because nothing is linked. `libduckdb-sys` is compiled with the `loadable-extens
 uses DuckDB's headers but resolves every API function through a pointer table that the host DuckDB
 installs when it loads the extension. The trade-off is that the extension is tied to the DuckDB
 version it was built against — see [Architecture](./development/architecture.md#4-dispatch) and
-[DuckDB version compatibility](./duckdb-versions/index.md).
+[DuckDB version compatibility](../duckdb-versions/).
 
 ### Why do I have to load the extension with `-unsigned`?
 
@@ -114,7 +114,7 @@ build that uses the unstable region declares `v1.5.6`, which DuckDB 1.5.6 and 2.
 error means the engine sits below that declaration (or, for a `C_STRUCT_UNSTABLE` build, is not the
 exact release it was pinned to). Load it into a compatible version, or rebuild against the version you
 are running. What "compatible" means — and how the same error reads under the stable ABI — is in
-[DuckDB version compatibility](./duckdb-versions/index.md).
+[DuckDB version compatibility](../duckdb-versions/).
 
 ### Where do tooling problems go?
 
@@ -122,4 +122,4 @@ Problems with the project layout — the crate roots, `error[E0583]` once you ne
 flagging a separate wasm root — are in
 [Project structure](./getting-started/project-structure.md). The Rust 1.86 pin in the official CI's
 WebAssembly job, why a `panic!` misbehaves in the browser, and the upstream bugs that only older
-engines have are all under [DuckDB version compatibility](./duckdb-versions/index.md).
+engines have are all under [DuckDB version compatibility](../duckdb-versions/).

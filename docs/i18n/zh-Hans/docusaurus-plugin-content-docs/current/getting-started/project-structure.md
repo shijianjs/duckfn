@@ -116,4 +116,4 @@ mod extension;
 - [社区扩展文档页](../community-extension-docs.md) —— `src/bin/duckfn.rs` 是干什么的。
 - [贡献指南](../development/contributing.md) —— duckfn 仓库自身的布局是刻意不同的：示例扩展就在发布包里，
   因此它的 lib 自己带上原生、wasm 与 `rlib` 三种 crate-type，而不是另开一个 wasm root。
-- [DuckDB 版本兼容性](../duckdb-versions/index.md) —— 与目录结构无关、来自 DuckDB 那一侧的问题。
+- [DuckDB 版本兼容性](../../duckdb-versions/) —— 与目录结构无关、来自 DuckDB 那一侧的问题。

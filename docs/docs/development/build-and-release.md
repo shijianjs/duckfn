@@ -42,7 +42,7 @@ The default build is a **stable C API** build, and the distribution keeps it tha
 `TARGET_DUCKDB_VERSION=v1.2.0` is a **C API floor**, not a release, so one artifact covers DuckDB
 1.3.2 through 2.0.0. quack-rs 0.19 supports the unstable region on 2.0 as well — by stamping
 `C_STRUCT` with a `v1.5.6` floor instead of `C_STRUCT_UNSTABLE` — but that is not what the shipped
-artifact needs. [DuckDB version compatibility](../duckdb-versions/index.md) covers both ABI types and
+artifact needs. [DuckDB version compatibility](../../duckdb-versions/) covers both ABI types and
 the 2.0 entrypoint change.
 
 `EXTENSION_NAME` has to match `duckfn_entrypoint!` in `test/extension/entry.rs` and the `require` lines
