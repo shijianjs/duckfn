@@ -1,7 +1,7 @@
 ---
 title: DuckDB 版本兼容性
 sidebar_position: 1
-description: duckfn 扩展与 DuckDB 版本的关系 —— C API / ABI 兼容性规则、wasm 构建工具链、以及 wasm 下的 panic 处理。
+description: duckfn 扩展与 DuckDB 版本的关系 —— C API / ABI 兼容性规则、wasm 构建工具链、wasm 下的 panic 处理，以及只有旧版本引擎才有的上游 bug。
 ---
 
 # DuckDB 版本兼容性
@@ -19,6 +19,8 @@ description: duckfn 扩展与 DuckDB 版本的关系 —— C API / ABI 兼容�
   钉死的 emsdk/binaryen、以及链接旗标，分处三个仓库；含确切的编译 / 链接 / 载入三种失败模式与实测的兼容窗。
 - **[wasm 下的 panic 处理](./rust-wasm-unwinding.md)** —— 为什么 `panic!` / `catch_unwind` 在 wasm 上随
   `rustc` 版本表现不同。
+- **[旧版本 DuckDB 上的问题](./legacy-issues.md)** —— 1.5.6 及更早引擎还带着、2.0 已经没有的上游 bug；
+  每条注明从哪一版起修好，以及还要在老引擎上跑时怎么绕开。
 
 日常「我的扩展能被哪个 DuckDB 加载」先看[版本数字与 ABI 兼容性](./c-api-and-abi.md)；当 `wasm_*` 构建或
-wasm 下的 `panic!` 出问题时，再看后两页。
+wasm 下的 `panic!` 出问题时，再看中间两页；读到看似损坏的值、而它其实来自老引擎时，看最后一页。

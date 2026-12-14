@@ -393,7 +393,8 @@ duckdb -unsigned -c "LOAD './<扩展名>.duckdb_extension';"
   所有需要一致的名字。原先放在本仓库 `templates/` 下的那套模板已由该仓库取代。
 - [`docs/docs/development/build-and-release.md`](docs/docs/development/build-and-release.md)：面向读者的构建与发布说明。
 - [`docs/docs/development/contributing.md`](docs/docs/development/contributing.md)：本地开发流程与约定。
-- [`docs/docs/known-issues.md`](docs/docs/known-issues.md)：上游 bug 与平台怪癖的规避办法。
+- [`docs/docs/duckdb-versions/`](docs/docs/duckdb-versions/)：版本兼容性章节 —— C API / ABI 规则、wasm 构建
+  工具链、wasm 下的 panic 处理，以及只有旧版本引擎才有的上游 bug（`legacy-issues.md`）。
 - [`docs/docs/docs-kit/sql-test.md`](docs/docs/docs-kit/sql-test.md)、
   [`duckfn-docs-kit/AGENTS.md`](duckfn-docs-kit/AGENTS.md)（随包发布的下游向用法说明）与
   [`duckfn-docs-kit/CONVENTIONS.md`](duckfn-docs-kit/CONVENTIONS.md)（本包开发约定）：文档站可运行

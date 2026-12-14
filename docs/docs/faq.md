@@ -8,7 +8,7 @@ description: Why no DuckDB build is needed, how this differs from duckdb-rs, and
 
 Quick answers to the questions that come up most while *using* duckfn — why it works the way it
 does, and what to do when a function does not behave. For upstream bugs and platform quirks with
-workarounds, see [Known issues](./known-issues.md) instead.
+workarounds, see [DuckDB version compatibility](./duckdb-versions/index.md) instead.
 
 ### Why doesn't duckfn need a local DuckDB build?
 
@@ -121,5 +121,5 @@ are running. What "compatible" means — and how the same error reads under the 
 Problems with the project layout — the crate roots, `error[E0583]` once you nest modules, the IDE
 flagging a separate wasm root — are in
 [Project structure](./getting-started/project-structure.md). The Rust 1.86 pin in the official CI's
-WebAssembly job and the upstream bugs worth knowing about are in
-[Known issues](./known-issues.md).
+WebAssembly job, why a `panic!` misbehaves in the browser, and the upstream bugs that only older
+engines have are all under [DuckDB version compatibility](./duckdb-versions/index.md).

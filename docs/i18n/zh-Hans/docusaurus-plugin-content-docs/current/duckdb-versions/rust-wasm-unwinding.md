@@ -80,4 +80,4 @@ rustup 给 `wasm32-unknown-emscripten` 的预编译 `std` 曾是 `panic = "abort
 
 - [wasm 构建工具链](./wasm-toolchain.md) —— Rust / emsdk / ci-tools 的版本耦合。
 - [DuckDB 版本兼容性](./index.md) —— 产物面向哪个 DuckDB。
-- [已知问题](../known-issues.md) —— 其余与版本无关的上游 bug。
+- [旧版本 DuckDB 上的问题](./legacy-issues.md) —— 只有老引擎才有的上游 bug。

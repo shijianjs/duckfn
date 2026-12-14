@@ -7,7 +7,7 @@ description: 为什么不需要编译 DuckDB、与 duckdb-rs 的区别，以及�
 # 常见问题
 
 这里回答**使用** duckfn 时最常冒出来的疑问 —— 它为什么这么设计、某个函数不按预期工作该怎么办。
-属于上游 bug、平台怪癖与规避办法的内容，请改看[已知问题](./known-issues.md)。
+属于上游 bug、平台怪癖与规避办法的内容，请改看[DuckDB 版本兼容性](./duckdb-versions/index.md)。
 
 ### 为什么不需要本地编译 DuckDB？
 
@@ -107,5 +107,6 @@ duckfn 按位置注册标量函数，因此 DuckDB 按书写顺序绑定值、�
 ### 工具链层面的问题去哪看？
 
 与目录结构有关的 —— 几个 crate root、嵌套模块后的 `error[E0583]`、IDE 对独立 wasm root 标红 ——
-在[项目结构约定](./getting-started/project-structure.md)；官方 CI 的 WebAssembly 作业锁定 Rust 1.86，
-以及几个值得知道的上游 bug，在[已知问题](./known-issues.md)。
+在[项目结构约定](./getting-started/project-structure.md)；官方 CI 的 WebAssembly 作业锁定 Rust 1.86、
+`panic!` 在浏览器里为什么不听话，以及只有旧版本引擎才有的上游 bug，都在
+[DuckDB 版本兼容性](./duckdb-versions/index.md)之下。

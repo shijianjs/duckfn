@@ -280,4 +280,5 @@ version-directed rather than version-tolerant, whatever you declared.
 - [Running SQL from an extension](../guide/sql-execution.md) — the one callback-side capability that
   stays in the stable region, and why that keeps the artifact portable.
 - [Build and release](../development/build-and-release.md) — the build paths and the release flow.
-- [Known issues](../known-issues.md) — upstream bugs that are not about versions.
+- [Issues in older DuckDB versions](./legacy-issues.md) — upstream bugs that engines up to 1.5.6 still
+  have, and what a build with this floor runs into on them.

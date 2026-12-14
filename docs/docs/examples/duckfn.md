@@ -150,7 +150,7 @@ The two `panic!` cases above (`20`, `30`) print a readable message on the native
 browser they come back as `Maximum call stack size exceeded`** — a Rust `panic!` does not cross the
 wasm→JS boundary as a message. Only `error_scalar_demo(10)`, which returns `Err(duck_error(...))`,
 reports cleanly on both. Prefer `Err(duck_error(...))` over `panic!` to signal an error; see
-[Known issues](../known-issues.md).
+[Rust unwinding on WebAssembly](../duckdb-versions/rust-wasm-unwinding.md).
 :::
 
 ## Aggregates

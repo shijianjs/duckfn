@@ -15,7 +15,8 @@ Static site for <https://shijianjs.github.io/duckfn/>, built with
 | `docs/docs-kit/` | Documentation tooling: the `duckfn-docs-kit` features that build this site — an overview page plus one page per feature (runnable SQL blocks, preloaded extensions, TOC toggle, home components, version placeholder). Its overview `slug` keeps `/docs/docs-kit` stable. |
 | `docs/internals/` | — (removed; the architecture page now lives in `docs/development/`). |
 | `docs/development/` | The development guide — its own sidebar and navbar entry: `architecture.md` (how duckfn works inside), `build-and-release.md`, `contributing.md`. |
-| `docs/faq.md`, `docs/known-issues.md`, `docs/community-extension-docs.md` | User-guide reference pages, at the top level of the user-guide sidebar. |
+| `docs/duckdb-versions/` | The "DuckDB version compatibility" category: the C API / ABI rules, the wasm build toolchain, Rust unwinding on wasm, and the upstream bugs that only older engines have. |
+| `docs/faq.md`, `docs/community-extension-docs.md` | User-guide reference pages, at the top level of the user-guide sidebar. |
 | `i18n/zh-Hans/` | Simplified Chinese translations of all of the above, plus the UI strings. |
 | `src/pages/index.mdx` | Home page: hero, feature cards, the Rust/SQL showcase, and the "where to go next" cards. Ordinary Markdown — the `<dfk-*>` custom elements from `duckfn-docs-kit` are declared as tags and fed through attributes and child tags, and the copy lives in the page itself. The Chinese version is `i18n/zh-Hans/docusaurus-plugin-content-pages/index.mdx`. |
 | `src/css/custom.css` | Palette and theme overrides: the seven `--ifm-color-primary*` steps come from the logo blue. The `--duckfn-*` brand tokens themselves are defined once in `duckfn-docs-kit/src/theme/tokens.css` and pulled in by the `@import` at the top of this file. |

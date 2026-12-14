@@ -4,8 +4,8 @@
 # 同一个 rustc；workspace 要求的 rustc 下限见根 Cargo.toml 的 rust-version。
 #
 # 为什么不是更低的版本：较新的 stable 才给 wasm32-unknown-emscripten 的预编译 std 带上展开运行时，
-# 于是 `catch_unwind` 在浏览器里也能把 panic 转成可读错误（实测见 docs 的 known-issues
-# 「A panic! inside a function on WebAssembly」）。
+# 于是 `catch_unwind` 在浏览器里也能把 panic 转成可读错误（实测见 docs 的
+# duckdb-versions/rust-wasm-unwinding「Why the version matters」）。
 #
 # 本文件与 Makefile 的 -O0 链接覆盖是一套：Rust >= 1.89 的 wasm 产物可能带 call-indirect-overlong，
 # 2.0 分支的 wasm-opt 仍不接受 emcc 递过去的参数，所以 wasm 链接继续走 -O0（详见

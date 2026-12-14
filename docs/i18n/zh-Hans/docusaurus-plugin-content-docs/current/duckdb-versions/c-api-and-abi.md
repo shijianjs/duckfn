@@ -245,4 +245,5 @@ configure/venv/bin/python3       -m pip install --upgrade "duckdb==2.0.0"   # Li
 - [文件系统](../guide/file-system.md) 与 [COPY 函数](../guide/copy-functions.md) —— 住在不稳定区的两项能力。
 - [在扩展里执行 SQL](../guide/sql-execution.md) —— 回调侧能力里唯一留在稳定区的那一项，以及它为什么让产物保持可移植。
 - [构建与发版](../development/build-and-release.md) —— 两条构建路径与发版流程。
-- [已知问题](../known-issues.md) —— 与版本无关的上游 bug。
+- [旧版本 DuckDB 上的问题](./legacy-issues.md) —— 1.5.6 及更早引擎还带着的上游 bug，以及带这个下限的产物
+  在它们上面会碰上什么。

@@ -1,7 +1,7 @@
 ---
 title: DuckDB version compatibility
 sidebar_position: 1
-description: How duckfn extensions relate to DuckDB versions — the C API / ABI compatibility rules, the WebAssembly build toolchain, and Rust unwinding on wasm.
+description: How duckfn extensions relate to DuckDB versions — the C API / ABI compatibility rules, the WebAssembly build toolchain, Rust unwinding on wasm, and the upstream bugs that only older engines have.
 ---
 
 # DuckDB version compatibility
@@ -23,6 +23,10 @@ into a few distinct questions, each with its own answer. This section covers all
   compatibility window.
 - **[Rust unwinding on WebAssembly](./rust-wasm-unwinding.md)** — why a `panic!` / `catch_unwind`
   behaves differently on wasm depending on the `rustc` version.
+- **[Issues in older DuckDB versions](./legacy-issues.md)** — upstream bugs that engines up to 1.5.6
+  still have and 2.0 no longer does, each with the release that fixes it and the workaround while you
+  still run there.
 
 Start with [Version numbers and the ABI](./c-api-and-abi.md) for the everyday "which DuckDB will load
-my extension" question; reach for the other two when a `wasm_*` build or a wasm `panic!` misbehaves.
+my extension" question; reach for the others when a `wasm_*` build or a wasm `panic!` misbehaves, or
+when a value that looks corrupt turns out to come from an older engine.
