@@ -9,7 +9,8 @@ use duckfn::{duck_error, DuckResult};
 //
 //   - 参数走 Value API（as_bool / as_blob / list_items / struct_child ...），
 //     不按下标访问子向量，所以不会出现标量类型测试里记录的
-//     duckdb#25616「常量向量的 child 只有 1 个物理元素」那类读越界。
+//     duckdb#25616「常量向量的 child 只有 1 个物理元素」那类读越界
+//     （该 bug 上游已在 DuckDB 2.0.0 修复，1.5.6 及更早仍会）。
 //   - Value 侧的读取只有 DuckResult、没有 Option：容器里的 NULL 元素在
 //     Vec<T> / IndexMap<K, V> / 不可空 struct 字段上会直接变成 bind 阶段错误，
 //     而不是像标量函数那样让整个值变成 NULL。

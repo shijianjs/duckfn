@@ -13,7 +13,8 @@ use super::table_echo_util::{echo_rows, option_to_array, to_array};
 // STRUCT 的表函数回显（duck_struct_scalar_echo.rs 的表函数版本）
 //
 // 标量版本按行读父向量的 children，参数被折成常量向量时 child 只有 1 个物理
-// 元素，会踩到 duckdb#25616（见 duck_struct_scalar_echo.test 的「已知缺陷」）；
+// 元素，会踩到 duckdb#25616（上游已在 DuckDB 2.0.0 修复，1.5.6 及更早仍会；
+// 见 duck_struct_scalar_echo.test 的「已修复的上游缺陷」）；
 // 表函数的参数在 bind 阶段从 Value 读（value.struct_child），
 // 不按下标访问子向量，所以这些用例可以直接写单行字面量。
 //

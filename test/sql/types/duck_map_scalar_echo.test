@@ -223,7 +223,8 @@ SELECT CAST(dfn_echo_map_varchar_integer_n(map(['a', 'b'], [1, NULL])) AS VARCHA
 # 注意：这里必须显式写 NULL::INTEGER。
 # 不写类型时 [NULL, NULL] 的物理子向量只有一个元素（常量向量），而 duckfn 的嵌套读取
 # 是按下标直接读子向量的，第二个元素会读到未初始化内存，例如 {a=NULL, b=497}。
-# 这是 duckfn 读取路径的既有问题，与 MAP 无关，LIST 上同样能复现：
+# 这是 duckfn 读取路径的既有问题，与 MAP 无关，LIST 上同样能复现（DuckDB 2.0.0 已修复，
+# 1.5.6 及更早仍会）：
 #   SELECT dfn_echo_list_integer_n([NULL, NULL]);   -- 会得到 [NULL, 713]
 query T
 SELECT CAST(dfn_echo_map_varchar_integer_n(map(['a', 'b'], [NULL::INTEGER, NULL::INTEGER])) AS VARCHAR);
@@ -382,7 +383,7 @@ SELECT CAST(sum(idx) AS VARCHAR) FROM (
 # entry 起读到未初始化内存（每次运行值不同）：
 #   SELECT dfn_echo_map_varchar_integer_n(map(['a', 'b'], [NULL, NULL]));
 #   -- 实得 {a=NULL, b=631}
-# 下面用等价的显式类型写法固化语义。
+# 上游已在 DuckDB 2.0.0 修复，1.5.6 及更早仍是老行为，所以下面用等价的显式类型写法固化语义。
 # ============================================================================
 
 # entry 的 value 都相同：与全 NULL 无关，安全

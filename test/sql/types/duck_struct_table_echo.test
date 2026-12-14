@@ -6,7 +6,8 @@ require duckfn
 
 # 与标量版本（duck_struct_scalar_echo.test）的差别，正是这个文件存在的意义：
 #   - 标量函数按行读父向量的 children。参数被折成常量向量时 child 只有 1 个物理元素，
-#     会踩到 duckdb#25616，所以标量用例里到处是 i%8=0 的空转；
+#     会踩到 duckdb#25616（DuckDB 2.0.0 已修复，1.5.6 及更早仍会），所以标量用例里到处是
+#     i%8=0 的空转；
 #   - 表函数的参数在 bind 阶段从 Value 读（value.struct_child），不按下标访问子向量，
 #     因此这里可以直接用单行 struct 字面量，覆盖标量用例覆盖不到的部分。
 #

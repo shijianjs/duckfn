@@ -6,7 +6,8 @@ require duckfn
 
 # 每个用例都刻意使用 >= 2 行输入。
 # 单行字面量参数会被 DuckDB 以常量向量传入，而 duckfn 直接按下标读取嵌套子向量，
-# 在常量向量上会读到未初始化内存（详见文件末尾"已知缺陷"）。
+# 在常量向量上会读到未初始化内存（详见文件末尾"已修复的上游缺陷"；DuckDB 2.0.0 起已修复，
+# 1.5.6 及更早仍会）。
 
 # ============================================================================
 # STRUCT(id INTEGER, name VARCHAR) // 基础结构
@@ -574,17 +575,19 @@ SELECT sum((dfn_echo_struct_array_nullable(x))[1].id) FROM (
 #   SELECT dfn_echo_struct_nested_only(x) FROM t;    -- 单行表也崩
 #
 # 根因在写侧，与 duck_list_scalar_echo.test 记录的"常量 NULL 子向量按逻辑下标读"
-# 无关（那个问题现在依然存在，见下）。修法：DuckValueType::write_null 由 struct
+# 无关（那个问题在 DuckDB 2.0.0 已修复，1.5.6 及更早仍存在，见下）。
+# 修法：DuckValueType::write_null 由 struct
 # 重写为递归把子字段一并置 NULL（duck_struct.rs / duck_struct_derive.rs 的 s_write_null）。
 # 回退验证：把 write_null 改回只 set_null，上面的单行用例立刻恢复崩溃。
 # 上面的单行常量 / VALUES 单行 / 单行表用例即回归覆盖。
 # ============================================================================
 
 # ============================================================================
-# 已知缺陷（DuckDB 侧）：变长容器的 child 为常量向量时按逻辑下标读越界
+# 已修复的上游缺陷：变长容器的 child 为常量向量时按逻辑下标读越界
 #
 # 即 duckdb#25616（C API returns incorrect values when reading Constant NULL list
-# children），与 duck_list_scalar_echo.test 中记录的是同一个问题。
+# children），与 duck_list_scalar_echo.test 中记录的是同一个问题。上游已在 DuckDB 2.0.0
+# 修复：2.0.0 / 2.0.1 上下面每一条都返回正确值。
 #
 # 触发条件：整个参数被折叠成常量向量（直接写字面量，或与行无关的常量投影）。
 # 此时 LIST / MAP 的 child（数据区）只有 1 个物理元素，而 duckfn 是按逻辑下标
@@ -603,8 +606,8 @@ SELECT sum((dfn_echo_struct_array_nullable(x))[1].id) FROM (
 # ARRAY(STRUCT)、ARRAY(ARRAY)）即使输入同样全 NULL 也读不到垃圾值；struct 的
 # 字段级子向量同理（上面单行 / 跨行全 NULL 的用例都只返回 NULL）。
 #
-# 这是 duckfn 读取路径的既有缺陷，与 echo 函数无关，且垃圾值每次进程都不同，
-# 因此这里只记录、不写成断言。
+# 1.5.6 及更早仍是老行为（垃圾值每次进程都不同），而稳定区流水线要跑 1.3.2 / 1.4.5 /
+# 1.5.6，所以这里仍然只记录、不写成断言。
 # ============================================================================
 
 # ============================================================================
