@@ -58,11 +58,11 @@
     "@codemirror/commands": "^6.11.2",
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.44.3",
+    "@codemirror/view": "^6.44.5",
     "@duckdb/duckdb-wasm": "1.33.1-dev65.0",
     "@fontsource/cascadia-code": "^5.3.1",
     "@panzoom/panzoom": "^4.6.2",
-    "@visactor/vrender-components": "~1.1.18",
+    "@visactor/vrender-components": "~1.1.19",
     "@visactor/vtable": "^1.26.9",
     "@visactor/vtable-search": "^1.26.9",
     "anser": "^2.4.0",
@@ -80,7 +80,7 @@
     "@types/react": "^19.3.4",
     "typescript": "~7.0.2",
     "unified": "^11.0.5",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.63.0"
